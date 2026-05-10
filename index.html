@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Roll</title>
+</head>
+<body style="margin: 0; background: #f4f5f7; color: #1a1a1a;">
+    <header style="width: 100%; background: #20232a; color: #fff; padding: 20px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.12);">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+            <div>
+                <h1 style="margin: 0; font-size: 26px;">Ficha e Roll</h1>
+                <p style="margin: 4px 0 0; color: #d1d5db;">Preencha sua ficha e use o sistema de roll para gerar resultados.</p>
+            </div>
+            <nav style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="#roll-section" style="color: #61dafb; text-decoration: none;">Roll</a>
+                <a href="#ficha-section" style="color: #61dafb; text-decoration: none;">Ficha</a>
+                <a href="#status-section" style="color: #61dafb; text-decoration: none;">Inventário</a>
+            </nav>
+        </div>
+    </header>
+
+    <main style="max-width: 1000px; margin: 24px auto; padding: 0 16px; display: grid; gap: 24px;">
+        <section id="roll-section" style="background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
+            <h2 style="margin-top: 0;">Roll de Dados</h2>
+            <p style="margin: 0 0 16px; color: #555;">Selecione o dado desejado e clique em Roll.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <label for="diceType" style="font-size: 16px;">Tipo de dado:</label>
+                <select id="diceType" style="padding: 10px 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px;">
+                    <option value="5">D5</option>
+                    <option value="14">D14</option>
+                    <option value="20" selected>D20</option>
+                    <option value="50">D50</option>
+                    <option value="100">D100</option>
+                </select>
+                <button id="rollButton" style="padding: 12px 24px; font-size: 16px; cursor: pointer; border: none; border-radius: 10px; background: #20232a; color: #fff;">Roll</button>
+            </div>
+            <div id="rollResult" style="margin-top: 20px; font-size: 24px; font-weight: bold; color: #222;">Clique em Roll para gerar um número</div>
+        </section>
+
+        <section id="ficha-section" style="background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
+            <h2 style="margin-top: 0;">Ficha de Personagem</h2>
+            <p style="margin: 0 0 16px; color: #555;">Preencha os dados do seu personagem e envie uma imagem se quiser.</p>
+            <form id="characterForm" style="display: grid; gap: 16px;">
+                <div style="display: grid; gap: 6px;">
+                    <label for="name">😀 Nome:</label>
+                    <input id="name" type="text" placeholder="Nome do personagem" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="age">🔢 Idade:</label>
+                    <input id="age" type="number" placeholder="Idade" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="talents">⚒️ Talento (dois):</label>
+                    <input id="talents" type="text" placeholder="Dois talentos separados por vírgula" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="personality">👥 Personalidade:</label>
+                    <textarea id="personality" rows="3" placeholder="Descrição da personalidade" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;"></textarea>
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="job">🔫 Trabalho (Se tiver):</label>
+                    <input id="job" type="text" placeholder="Trabalho ou ocupação" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="history">🧾 História:</label>
+                    <textarea id="history" rows="4" placeholder="História do personagem" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;"></textarea>
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="appearance">📸 Aparência:</label>
+                    <textarea id="appearance" rows="3" placeholder="Descrição da aparência" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;"></textarea>
+                </div>
+                <div style="display: grid; gap: 6px;">
+                    <label for="photo">Enviar foto:</label>
+                    <input id="photo" type="file" accept="image/*" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+                <button type="button" id="saveFicha" style="padding: 12px 24px; font-size: 16px; cursor: pointer; border: none; border-radius: 10px; background: #20232a; color: #fff; width: fit-content;">Salvar Ficha</button>
+            </form>
+            <div id="savedFicha" style="margin-top: 20px; display: none; background: #f9fafb; padding: 16px; border-radius: 12px; border: 1px solid #e5e7eb;"></div>
+        </section>
+
+        <section id="status-section" style="background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
+            <h2 style="margin-top: 0;">Status e Inventário</h2>
+            <div style="display: grid; gap: 16px;">
+                <div style="display: grid; gap: 6px; max-width: 300px;">
+                    <label for="hp">HP:</label>
+                    <input id="hp" type="number" min="0" value="100" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+                <div style="display: grid; gap: 6px; max-width: 300px;">
+                    <label for="inventory">Inventário:</label>
+                    <textarea id="inventory" rows="3" placeholder="Itens do inventário" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;"></textarea>
+                </div>
+                <div style="display: grid; gap: 6px; max-width: 300px;">
+                    <label for="eva">EVA que pilota:</label>
+                    <input id="eva" type="text" placeholder="Nome do EVA" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;" />
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const rollButton = document.getElementById('rollButton');
+        const rollResult = document.getElementById('rollResult');
+        const diceType = document.getElementById('diceType');
+        const saveButton = document.getElementById('saveFicha');
+        const savedFicha = document.getElementById('savedFicha');
+        const photoInput = document.getElementById('photo');
+
+        function rollDice(max) {
+            return Math.floor(Math.random() * max) + 1;
+        }
+
+        rollButton.addEventListener('click', () => {
+            const max = Number(diceType.value);
+            const value = rollDice(max);
+            rollResult.textContent = `Resultado: ${value} / D${max}`;
+        });
+
+        saveButton.addEventListener('click', () => {
+            const name = document.getElementById('name').value || 'Não informado';
+            const age = document.getElementById('age').value || 'Não informado';
+            const talents = document.getElementById('talents').value || 'Não informado';
+            const personality = document.getElementById('personality').value || 'Não informado';
+            const job = document.getElementById('job').value || 'Não informado';
+            const history = document.getElementById('history').value || 'Não informado';
+            const appearance = document.getElementById('appearance').value || 'Não informado';
+            const inventory = document.getElementById('inventory').value || 'Vazio';
+            const hp = document.getElementById('hp').value || '0';
+            const eva = document.getElementById('eva').value || 'Não informado';
+            const photoFile = photoInput.files[0];
+
+            const photoText = photoFile ? photoFile.name : 'Nenhuma imagem enviada';
+            savedFicha.style.display = 'block';
+            savedFicha.innerHTML = `
+                <h3 style="margin-top: 0;">Ficha salvos</h3>
+                <p><strong>😀 Nome:</strong> ${name}</p>
+                <p><strong>🔢 Idade:</strong> ${age}</p>
+                <p><strong>⚒️ Talento:</strong> ${talents}</p>
+                <p><strong>👥 Personalidade:</strong> ${personality}</p>
+                <p><strong>🔫 Trabalho:</strong> ${job}</p>
+                <p><strong>🧾 História:</strong> ${history}</p>
+                <p><strong>📸 Aparência:</strong> ${appearance}</p>
+                <p><strong>Foto:</strong> ${photoText}</p>
+                <p><strong>HP:</strong> ${hp}</p>
+                <p><strong>Inventário:</strong> ${inventory}</p>
+                <p><strong>EVA que pilota:</strong> ${eva}</p>
+            `;
+        });
+    </script>
+</body>
+</html>
